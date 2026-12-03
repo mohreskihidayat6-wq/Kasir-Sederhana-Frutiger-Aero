@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block judul %}Produk - Kasir Sederhana{% endblock %}
+{% block heading %}Produk{% endblock %}
+{% block isi %}
+{% from "_ikon.html" import ikon %}
+<form class="bar-alat" method="get">
+  <input name="q" value="{{ kata }}" placeholder="Cari kode atau nama produk...">
+  <button class="tombol netral" type="submit">Cari</button>
+  <a class="tombol rata-kanan" id="btn-tambah" href="{{ url_for('produk.tambah') }}">{{ ikon('tambah') }}Tambah Produk</a>
+</form>
+
+<div class="tabel-wrap"><table>
+  <thead>
+    <tr><th>Kode</th><th>Nama</th><th class="angka">Harga</th><th class="angka">Stok</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for p in daftar %}
+      <tr>
+        <td>{{ p.kode }}</td>
+        <td>{{ p.nama }}</td>
+        <td class="angka">{{ p.harga | rupiah }}</td>
+        <td class="angka">{% if p.stok <= 5 %}<span class="lencana">{{ p.stok }}</span>{% else %}{{ p.stok }}{% endif %}</td>
+        <td class="angka">
+          <div class="baris-aksi" style="justify-content:flex-end">
+            <a class="tombol kecil" href="{{ url_for('produk.ubah', produk_id=p.id) }}">Ubah</a>
+            <form class="sebaris" method="post" action="{{ url_for('produk.hapus', produk_id=p.id) }}"
+                  data-nama="{{ p.nama }}"
+                  onsubmit="return confirm('Hapus produk ' + this.dataset.nama + '?')">
+              <button class="tombol kecil bahaya" type="submit">Hapus</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="kosong">Belum ada produk.</td></tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+
+<dialog class="modal-produk" id="dlg-tambah">
+  <form method="post" action="{{ url_for('produk.tambah') }}">
+    <h2>Tambah Produk</h2>
+    <p class="modal-ket">Isi data produk yang ingin ditambahkan.</p>
+
+    <label for="m-kode">Kode Produk</label>
+    <input id="m-kode" name="kode" maxlength="20" placeholder="Contoh: P001" required>
+
+    <label for="m-nama">Nama Produk</label>
+    <input id="m-nama" name="nama" maxlength="100" placeholder="Contoh: Teh Botol" required>
+
+    <label for="m-harga">Harga (Rp)</label>
+    <input id="m-harga" name="harga" inputmode="numeric" placeholder="Contoh: 5000" required>
+
+    <label for="m-stok">Stok</label>
+    <input id="m-stok" name="stok" inputmode="numeric" placeholder="Contoh: 20" required>
+
+    <div class="baris-aksi" style="margin-top:20px">
+      <button class="tombol" type="submit">Simpan</button>
+      <button class="tombol netral" type="button" id="btn-batal">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  (function () {
+    var dlg = document.getElementById("dlg-tambah");
+    var btn = document.getElementById("btn-tambah");
+    if (!dlg || !btn || typeof dlg.showModal !== "function") return; // tanpa JS: tetap pindah ke halaman form
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      dlg.showModal();
+      document.getElementById("m-kode").focus();
+    });
+    document.getElementById("btn-batal").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+{% endblock %}

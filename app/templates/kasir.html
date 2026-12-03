@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block judul %}Kasir - Kasir Sederhana{% endblock %}
+{% block heading %}Kasir{% endblock %}
+{% block isi %}
+{% from "_ikon.html" import ikon %}
+<div class="dua-kolom">
+  <section>
+    <form class="kartu form-kartu" method="post" action="{{ url_for('kasir.tambah') }}">
+      <div class="form-tambah">
+        <div>
+          <label for="produk_id">Produk</label>
+          <select id="produk_id" name="produk_id">
+            {% for p in produk %}
+              <option value="{{ p.id }}">{{ p.nama }} — {{ p.harga | rupiah }} (stok {{ p.stok }})</option>
+            {% else %}
+              <option value="">Tidak ada produk yang stoknya tersedia</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="jumlah">Jumlah</label>
+          <input id="jumlah" name="jumlah" inputmode="numeric" value="1">
+        </div>
+        <button class="tombol" type="submit"{% if not produk %} disabled{% endif %}>{{ ikon('tambah') }}Tambah</button>
+      </div>
+    </form>
+
+    <div class="tabel-wrap"><table>
+      <thead>
+        <tr><th>Produk</th><th class="angka">Harga</th><th class="angka">Jml</th><th class="angka">Subtotal</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for b in item %}
+          <tr>
+            <td>{{ b.produk.nama }}</td>
+            <td class="angka">{{ b.produk.harga | rupiah }}</td>
+            <td class="angka">{{ b.jumlah }}</td>
+            <td class="angka">{{ b.subtotal | rupiah }}</td>
+            <td class="angka">
+              <form class="sebaris" method="post" action="{{ url_for('kasir.hapus_item', produk_id=b.produk.id) }}">
+                <button class="tombol kecil bahaya" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="kosong">Keranjang masih kosong.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <aside class="kartu">
+    <div class="label-total">Total Belanja</div>
+    <div class="total">{{ total | rupiah }}</div>
+
+    <form method="post" action="{{ url_for('kasir.bayar') }}">
+      <label for="bayar">Uang Bayar (Rp)</label>
+      <input id="bayar" name="bayar" inputmode="numeric" placeholder="Contoh: 50000">
+      <button class="tombol" type="submit" style="width:100%;margin-top:16px">Bayar</button>
+    </form>
+
+    <form method="post" action="{{ url_for('kasir.kosongkan') }}" style="margin-top:10px">
+      <button class="tombol netral" type="submit" style="width:100%">Kosongkan Keranjang</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

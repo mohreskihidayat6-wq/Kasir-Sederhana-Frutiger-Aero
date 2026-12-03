@@ -1,0 +1,51 @@
+{% from "_ikon.html" import ikon %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Kasir Sederhana{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="aero-app-body">
+  <div id="aero-leaf-field" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="aero-icon-badge aero-icon-sm">{{ ikon('struk') }}</div>
+        <span>Kasir Sederhana</span>
+      </div>
+
+      {% set ep = request.endpoint or '' %}
+      <nav>
+        <a href="{{ url_for('dashboard.index') }}" class="{{ 'aktif' if ep.startswith('dashboard') }}"><span class="ico">{{ ikon('dashboard') }}</span>Dashboard</a>
+        <a href="{{ url_for('kasir.index') }}" class="{{ 'aktif' if ep in ('kasir.index', 'kasir.struk') }}"><span class="ico">{{ ikon('kasir') }}</span>Kasir</a>
+        <a href="{{ url_for('produk.index') }}" class="{{ 'aktif' if ep.startswith('produk') }}"><span class="ico">{{ ikon('produk') }}</span>Produk</a>
+        <a href="{{ url_for('kasir.riwayat') }}" class="{{ 'aktif' if ep == 'kasir.riwayat' }}"><span class="ico">{{ ikon('riwayat') }}</span>Riwayat</a>
+      </nav>
+
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <button class="tautan-keluar" type="submit"><span class="ico">{{ ikon('keluar') }}</span>Keluar</button>
+      </form>
+    </aside>
+
+    <main class="isi">
+      <div class="atas">
+        <h1>{% block heading %}{% endblock %}</h1>
+        {% if g.user %}<div class="pengguna"><span class="ico">{{ ikon('user') }}</span>{{ g.user.nama_lengkap }}</div>{% endif %}
+      </div>
+
+      {% with pesan = get_flashed_messages(with_categories=true) %}
+        {% for kategori, teks in pesan %}
+          <div class="pesan {{ 'sukses' if kategori in ('sukses', 'success') else 'error' }}" role="alert">{{ teks }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block isi %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='aero.js') }}" defer></script>
+</body>
+</html>

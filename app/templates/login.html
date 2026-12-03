@@ -1,0 +1,45 @@
+{% from "_ikon.html" import ikon %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Kasir Sederhana</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="aero-login-body">
+  <div class="aero-orb orb-1"></div>
+  <div class="aero-orb orb-2"></div>
+
+  <form class="aero-glass-card" method="post" action="{{ url_for('auth.login') }}">
+    <div class="aero-header">
+      <div class="aero-icon-badge">{{ ikon('struk') }}</div>
+      <div>
+        <h1>Masuk</h1>
+        <p class="aero-subtitle">Kasir Sederhana</p>
+      </div>
+    </div>
+
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% for kategori, teks in pesan %}
+        <div class="aero-alert {{ kategori }}">{{ teks }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="aero-form-group">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" placeholder="Masukkan username..." autofocus required>
+    </div>
+
+    <div class="aero-form-group">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password..." required>
+    </div>
+
+    <button class="aero-btn-glossy" type="submit">Masuk</button>
+  </form>
+
+  <div id="aero-leaf-field" aria-hidden="true"></div>
+  <script src="{{ url_for('static', filename='aero.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block judul %}Riwayat - Kasir Sederhana{% endblock %}
+{% block heading %}Riwayat Transaksi{% endblock %}
+{% block isi %}
+<div class="tabel-wrap"><table>
+  <thead>
+    <tr><th>No.</th><th>Tanggal</th><th>Kasir</th><th class="angka">Total</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for t in daftar %}
+      <tr>
+        <td>{{ '%05d' % t.id }}</td>
+        <td>{{ t.tanggal.strftime('%d-%m-%Y %H:%M') }}</td>
+        <td>{{ t.kasir.nama_lengkap if t.kasir else '-' }}</td>
+        <td class="angka">{{ t.total | rupiah }}</td>
+        <td class="angka"><a class="tombol kecil" href="{{ url_for('kasir.struk', transaksi_id=t.id) }}">Lihat Struk</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="kosong">Belum ada transaksi.</td></tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

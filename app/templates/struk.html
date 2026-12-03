@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block judul %}Struk #{{ transaksi.id }} - Kasir Sederhana{% endblock %}
+{% block heading %}Struk Pembayaran{% endblock %}
+{% block isi %}
+{% from "_ikon.html" import ikon %}
+<div class="bar-alat">
+  <button class="tombol" onclick="window.print()">{{ ikon('cetak') }}Cetak</button>
+  <a class="tombol netral" href="{{ url_for('kasir.index') }}">Transaksi Baru</a>
+</div>
+
+<div class="struk">
+  <h2>KASIR SEDERHANA</h2>
+  <div class="tengah">
+    No. {{ '%05d' % transaksi.id }} · {{ transaksi.tanggal.strftime('%d-%m-%Y %H:%M') }}<br>
+    Kasir: {{ transaksi.kasir.nama_lengkap if transaksi.kasir else '-' }}
+  </div>
+  <hr>
+  <table>
+    {% for d in transaksi.detail %}
+      <tr><td colspan="2">{{ d.nama_produk }}</td></tr>
+      <tr>
+        <td>{{ d.jumlah }} x {{ d.harga_satuan | rupiah }}</td>
+        <td style="text-align:right">{{ d.subtotal | rupiah }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <hr>
+  <div class="baris"><strong>Total</strong><strong>{{ transaksi.total | rupiah }}</strong></div>
+  <div class="baris"><span>Bayar</span><span>{{ transaksi.bayar | rupiah }}</span></div>
+  <div class="baris"><span>Kembalian</span><span>{{ transaksi.kembalian | rupiah }}</span></div>
+  <hr>
+  <div class="tengah">Terima kasih</div>
+</div>
+{% endblock %}

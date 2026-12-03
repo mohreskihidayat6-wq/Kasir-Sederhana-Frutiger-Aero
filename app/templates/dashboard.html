@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard - Kasir Sederhana{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block isi %}
+<div class="grid-stat">
+  <div class="stat a">
+    <div class="nilai">{{ ringkasan.pendapatan | rupiah }}</div>
+    <div class="ket">Pendapatan Hari Ini</div>
+  </div>
+  <div class="stat b">
+    <div class="nilai">{{ ringkasan.jumlah_transaksi }}</div>
+    <div class="ket">Transaksi Hari Ini</div>
+  </div>
+  <div class="stat c">
+    <div class="nilai">{{ ringkasan.jumlah_produk }}</div>
+    <div class="ket">Jumlah Produk</div>
+  </div>
+</div>
+
+<div class="aero-panel">
+  <h3 class="aero-section-title">Stok Menipis</h3>
+  <div class="tabel-wrap"><table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Nama</th>
+        <th class="angka">Stok</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in ringkasan.stok_menipis %}
+        <tr>
+          <td>{{ p.kode }}</td>
+          <td>{{ p.nama }}</td>
+          <td class="angka">{{ p.stok }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="3" class="kosong">Semua stok aman.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

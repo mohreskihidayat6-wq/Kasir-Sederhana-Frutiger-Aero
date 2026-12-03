@@ -1,0 +1,24 @@
+{# Ikon garis (SVG) — dipakai lewat: {% from "_ikon.html" import ikon %} lalu {{ ikon('nama') }} #}
+{% macro ikon(nama) -%}
+<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if nama == 'dashboard' -%}
+<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+{%- elif nama == 'kasir' -%}
+<path d="M3 4h2.4l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20.6 8H6.2"/><circle cx="9.5" cy="19.2" r="1.4"/><circle cx="17" cy="19.2" r="1.4"/>
+{%- elif nama == 'produk' -%}
+<path d="M12 3 20 7.2v9.6L12 21 4 16.8V7.2Z"/><path d="M4 7.2 12 11.4 20 7.2"/><path d="M12 11.4V21"/>
+{%- elif nama == 'riwayat' -%}
+<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4.5v4h4"/><path d="M12 8v4.2l2.8 1.8"/>
+{%- elif nama == 'keluar' -%}
+<path d="M9.5 4H6.5A2 2 0 0 0 4.5 6v12a2 2 0 0 0 2 2h3"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9.5"/>
+{%- elif nama == 'user' -%}
+<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/>
+{%- elif nama == 'struk' -%}
+<path d="M6 3h12v18l-2.4-1.6L13.2 21 12 20.2 10.8 21l-2.4-1.6L6 21Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>
+{%- elif nama == 'cetak' -%}
+<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7Z"/>
+{%- elif nama == 'tambah' -%}
+<path d="M12 5v14M5 12h14"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}

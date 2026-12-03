@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set judul_halaman = "Ubah Produk" if produk else "Tambah Produk" %}
+{% block judul %}{{ judul_halaman }} - Kasir Sederhana{% endblock %}
+{% block heading %}{{ judul_halaman }}{% endblock %}
+{% block isi %}
+<form class="kartu" method="post" style="max-width:520px">
+  <label for="kode">Kode Produk</label>
+  <input id="kode" name="kode" maxlength="20" value="{{ isian.get('kode') if isian else (produk.kode if produk else '') }}">
+
+  <label for="nama">Nama Produk</label>
+  <input id="nama" name="nama" maxlength="100" value="{{ isian.get('nama') if isian else (produk.nama if produk else '') }}">
+
+  <label for="harga">Harga (Rp)</label>
+  <input id="harga" name="harga" inputmode="numeric" value="{{ isian.get('harga') if isian else (produk.harga if produk else '') }}">
+
+  <label for="stok">Stok</label>
+  <input id="stok" name="stok" inputmode="numeric" value="{{ isian.get('stok') if isian else (produk.stok if produk else '') }}">
+
+  <div class="baris-aksi" style="margin-top:20px">
+    <button class="tombol" type="submit">Simpan</button>
+    <a class="tombol netral" href="{{ url_for('produk.index') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}
